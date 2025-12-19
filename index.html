@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>HLS Player</title>
+</head>
+<body>
+
+<h3>Paste .m3u8 link</h3>
+
+<input id="url" placeholder="Paste .m3u8 URL" style="width:100%; padding:10px;" />
+
+<br><br>
+
+<button onclick="play()">Play</button>
+
+<br><br>
+
+<video id="video" controls width="100%" playsinline></video>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+  let hls;
+
+  function play() {
+    const video = document.getElementById("video");
+    const src = document.getElementById("url").value;
+
+    if (!src) {
+      alert("Paste a .m3u8 link");
+      return;
+    }
+
+    if (hls) hls.destroy();
+
+    if (Hls.isSupported()) {
+      hls = new Hls();
+      hls.loadSource(src);
+      hls.attachMedia(video);
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = src;
+    } else {
+      alert("HLS not supported");
+    }
+  }
+</script>
+
+</body>
+</html>
